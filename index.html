@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0d" />
+    <title>TRACE — Object tracking lab</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090a0d'/%3E%3Cpath d='M8 8h16v3H11v4h10v3H11v5H8z' fill='%2366eaff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Trace home"><span class="brand-mark">T</span> TRACE<span class="brand-dot">.</span></a>
+        <div class="topbar-center"><span class="status-dot"></span> TRACKING SYSTEM <span class="slash">/</span> LAB 04</div>
+        <div class="topbar-actions"><span class="system-status">ALL SYSTEMS NOMINAL</span><button class="user-chip" aria-label="Account">A</button></div>
+      </header>
+
+      <div class="main-layout">
+        <aside class="rail">
+          <div class="rail-title">CAPTURES <button id="new-capture" aria-label="New capture">+</button></div>
+          <button class="capture active" aria-label="Select capture 01"><span class="capture-art art-cyan"></span><span class="capture-number">01</span><span class="capture-state">LIVE</span></button>
+          <button class="capture" aria-label="Select capture 02"><span class="capture-art art-violet"></span><span class="capture-number">02</span></button>
+          <button class="capture" aria-label="Select capture 03"><span class="capture-art art-pink"></span><span class="capture-number">03</span></button>
+          <button class="capture" aria-label="Select capture 04"><span class="capture-art art-green"></span><span class="capture-number">04</span></button>
+          <div class="rail-bottom"><span>SESSION</span><strong>08:42</strong><span>UTC−04</span></div>
+        </aside>
+
+        <section class="content">
+          <div class="heading-row">
+            <div>
+              <div class="eyebrow">MOTION ANALYSIS <span>—</span> CAPTURE 001</div>
+              <h1>Object <span>tracking</span></h1>
+            </div>
+            <div class="heading-right"><span class="recording-dot"></span> RECORDING <span class="heading-divider"></span><span class="capture-time">00:16:08</span></div>
+          </div>
+
+          <div class="tracking-layout">
+            <section class="preview-column">
+              <div class="preview-frame">
+                <div class="frame-top"><span>CAM 01 <i></i> 4K / 60 FPS</span><span class="frame-coords">X 1280 <b>·</b> Y 720</span></div>
+                <div class="scene">
+                  <div class="scanlines"></div>
+                  <div class="grid-overlay"></div>
+                  <div class="target-art" id="target-art">
+                    <svg class="creature" viewBox="0 0 360 420" role="img" aria-label="Glowing tracked object">
+                      <defs>
+                        <radialGradient id="wingBlue"><stop stop-color="#f6ffff"/><stop offset=".18" stop-color="#9bf8ff"/><stop offset=".54" stop-color="#22c9ff" stop-opacity=".85"/><stop offset="1" stop-color="#2a52ff" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="wingPink"><stop stop-color="#fff5ff"/><stop offset=".22" stop-color="#ffa5f7"/><stop offset=".62" stop-color="#b735ff" stop-opacity=".9"/><stop offset="1" stop-color="#6b21ff" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="bodyGlow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c5ffff"/><stop offset=".45" stop-color="#55dfff"/><stop offset="1" stop-color="#b94dff"/></linearGradient>
+                        <filter id="glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                        <filter id="softGlow"><feGaussianBlur stdDeviation="22"/></filter>
+                      </defs>
+                      <ellipse cx="176" cy="199" rx="76" ry="115" fill="#17cfff" opacity=".22" filter="url(#softGlow)"/>
+                      <g class="wings" filter="url(#glow)">
+                        <path d="M171 202C140 172 105 93 131 55c34 7 62 45 63 108 25-63 63-101 96-94 15 43-27 111-84 143 37-8 71 3 82 31-23 32-64 44-103 29z" fill="url(#wingBlue)" stroke="#82f7ff" stroke-width="2"/>
+                        <path d="M174 204C142 177 92 126 80 96c24-22 60-7 92 29-8-44-1-82 24-96 35 18 42 79 16 131 31-35 67-47 91-30-4 36-45 75-93 90z" fill="url(#wingPink)" stroke="#e9a1ff" stroke-width="1.7" opacity=".88"/>
+                        <path d="M173 189c9-31 6-57-2-75m6 77c5-28 17-49 32-65m-37 84c-19-20-42-34-62-39m64 53c24-7 48-5 67 4" fill="none" stroke="#dcffff" stroke-width="2" opacity=".9"/>
+                        <path d="M174 178c-7 28-12 64-8 104l11 29 13-27c4-37-1-76-11-106z" fill="url(#bodyGlow)" stroke="#efffff" stroke-width="1.5"/>
+                        <circle cx="177" cy="201" r="13" fill="#eaffff"/><circle cx="177" cy="201" r="5" fill="#fff"/>
+                      </g>
+                      <g fill="#b9ffff">
+                        <circle cx="94" cy="171" r="2"/><circle cx="116" cy="116" r="2"/><circle cx="242" cy="85" r="2.4"/><circle cx="274" cy="145" r="1.8"/>
+                        <circle cx="226" cy="262" r="2"/><circle cx="119" cy="275" r="1.8"/><circle cx="149" cy="330" r="2.2"/><circle cx="213" cy="323" r="1.7"/>
+                        <circle cx="286" cy="220" r="1.5"/><circle cx="74" cy="230" r="1.5"/><circle cx="195" cy="60" r="1.4"/><circle cx="131" cy="69" r="1.5"/>
+                      </g>
+                    </svg>
+                    <svg class="track-trail" viewBox="0 0 440 500" aria-hidden="true"><path d="M244 105C281 155 190 185 217 238s92 40 77 103-71 69-113 91" fill="none" stroke="#82edff" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="244" cy="105" r="3" fill="#a5fbff"/><circle cx="294" cy="341" r="3" fill="#d891ff"/></svg>
+                    <div class="tracking-box box-main"><span>OBJ-01 <b>98.4%</b></span></div>
+                    <div class="tracking-box box-wing"><span>WING-L <b>92.7%</b></span></div>
+                    <div class="tracking-box box-tail"><span>OBJ-01 / EDGE</span></div>
+                    <span class="coordinate coord-one">x: 379&nbsp; y: 510</span>
+                    <span class="coordinate coord-two">x: 459&nbsp; y: 558</span>
+                    <span class="coordinate coord-three">x: 715&nbsp; y: 694</span>
+                    <span class="target-point"></span>
+                  </div>
+                  <div class="crosshair crosshair-a">+</div><div class="crosshair crosshair-b">+</div>
+                  <span class="scene-label label-left">SUBJECT LOCKED</span><span class="scene-label label-right">TRACK ID / 001</span>
+                  <div class="play-prompt" id="play-prompt"><button id="play-toggle" aria-label="Pause tracking"><span class="pause-icon">Ⅱ</span></button></div>
+                </div>
+                <div class="timeline">
+                  <button class="sound-button" id="sound-toggle" aria-label="Mute audio">◖))</button>
+                  <button class="play-small" id="timeline-play" aria-label="Pause tracking">Ⅱ</button>
+                  <span class="time-current" id="time-current">00:16</span>
+                  <input id="timeline" type="range" min="0" max="100" value="58" aria-label="Video timeline" />
+                  <span class="time-total">00:28</span>
+                  <button class="expand-button" id="expand-preview" aria-label="Expand preview">⛶</button>
+                </div>
+                <div class="frame-bottom"><button class="overlay-toggle" id="overlay-toggle" aria-pressed="true">TRACKING OVERLAY <b>ON</b></button><span>LAST FRAME <b>00:16:08</b></span></div>
+              </div>
+            </section>
+
+            <aside class="inspector">
+              <div class="inspector-heading"><span>OBJECT INSPECTOR</span><button id="more-actions" aria-label="More actions">···</button></div>
+              <div class="object-title"><span class="object-icon">◈</span><div><h2>Unknown subject</h2><span>CLASS / BIO-LUMINESCENT</span></div></div>
+              <div class="confidence-card"><div class="confidence-top"><span>DETECTION CONFIDENCE</span><strong id="confidence">98.4<span>%</span></strong></div><div class="confidence-meter"><i></i></div><div class="confidence-scale"><span>0.0</span><span>THRESHOLD 70%</span><span>100</span></div></div>
+              <div class="inspector-section"><div class="section-title">LIVE COORDINATES <span>PX</span></div><div class="coordinate-grid"><div><small>POSITION X</small><strong id="position-x">379</strong></div><div><small>POSITION Y</small><strong id="position-y">510</strong></div><div><small>VELOCITY</small><strong id="velocity">2.4 <i>m/s</i></strong></div><div><small>VECTOR</small><strong id="vector">↗ 034°</strong></div></div></div>
+              <div class="inspector-section detections"><div class="section-title">DETECTED FEATURES <span>03</span></div><div class="feature-row"><span><i class="feature-dot cyan"></i> Core structure</span><b>98.4%</b></div><div class="feature-row"><span><i class="feature-dot violet"></i> Wing / left</span><b>92.7%</b></div><div class="feature-row"><span><i class="feature-dot pink"></i> Motion trail</span><b>87.1%</b></div></div>
+              <div class="inspector-section signal-section"><div class="section-title">SIGNAL STRENGTH <span>LIVE</span></div><div class="signal-chart"><div class="chart-lines"></div><svg viewBox="0 0 300 58" preserveAspectRatio="none" aria-label="Signal strength chart"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#42dfff" stop-opacity=".25"/><stop offset="1" stop-color="#42dfff" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0 47L12 42 24 46 36 31 48 36 60 28 72 34 84 19 96 24 108 12 120 22 132 18 144 32 156 26 168 39 180 28 192 35 204 15 216 22 228 12 240 19 252 8 264 23 276 14 288 18 300 5V58H0Z"/><path class="chart-line" d="M0 47L12 42 24 46 36 31 48 36 60 28 72 34 84 19 96 24 108 12 120 22 132 18 144 32 156 26 168 39 180 28 192 35 204 15 216 22 228 12 240 19 252 8 264 23 276 14 288 18 300 5"/></svg></div><div class="chart-axis"><span>00:00</span><span>00:14</span><span>00:28</span></div></div>
+              <button class="export-button" id="export-data">EXPORT TRACK DATA <span>↗</span></button>
+            </aside>
+          </div>
+
+          <footer class="statusbar"><span><i class="status-dot"></i> ENGINE ACTIVE</span><span>MODEL / TRACE-NN 2.4</span><span>LATENCY <b>18 MS</b></span><span class="footer-end">FRAME 016 / 028 &nbsp; <b>●</b></span></footer>
+        </section>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
