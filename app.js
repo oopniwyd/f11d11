@@ -1,9 +1,10 @@
+const { playing } = require("./playing");
+
 const scene = document.querySelector(".scene");
 const toast = document.querySelector("#toast");
 const timeline = document.querySelector("#timeline");
 const playButtons = [document.querySelector("#play-toggle"), document.querySelector("#timeline-play")];
 let toastTimer;
-let playing = true;
 let muted = true;
 let expanded = false;
 
